@@ -95,7 +95,7 @@ not.
 
     Packet   = Cell These PacketState (->) Stencil LocalJet
     Ensemble = tensor of packets on the annulus, unfused
-    Pressure = Body with yank, or an explicit Fourier projector named as a Body
+    Pressure = Body with trace, or an explicit Fourier projector named as a Body
     force    = observe (the residual after compact close)
     nulls    = same ensemble, different box in step
 
