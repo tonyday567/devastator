@@ -1,7 +1,6 @@
 packages:
   ./
   ../circuits
-  ../circuits-agent
   ../circuits-diff
   ../circuits-mat
   ../circuits-parser
