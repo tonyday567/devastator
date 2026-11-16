@@ -16,9 +16,9 @@
 -- does not literally blow up, but the tower behavior is the hostile signal.
 module Main (main) where
 
-import Circuit.Agent (Post (..))
-import Circuit.Agent.Framing (Stamped, stamped)
+import Circuit.Post (Post (..))
 import Data.List (findIndex)
+import Devastator.Framing (Stamped, stamped)
 import Devastator.Null.Dyadic
 import System.Exit (exitFailure)
 

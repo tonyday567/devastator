@@ -24,8 +24,7 @@ module Devastator.Null.Dyadic
   )
 where
 
-import Circuit.Agent (Post (..))
-import Circuit.Agent.Framing (Stamped, These (..), frameStored, pattern Stamped)
+import Circuit.Post (Post (..))
 import Circuit.Parser.Json (decodeJson, encodeJson)
 import Circuit.Parser.Json.Value (Json (..))
 import Data.List (unfoldr)
@@ -33,7 +32,7 @@ import Data.Scientific (fromFloatDigits, toRealFloat)
 import Data.Text (Text)
 import Data.Text.Encoding (decodeUtf8, encodeUtf8)
 import Data.Vector qualified as V
-import Devastator.Framing (Jsonl (..), epoch, uncons)
+import Devastator.Framing (Jsonl (..), Stamped, epoch, uncons)
 import Devastator.Run (Framed (..), Run (..), RunCfg (..), runTape)
 import Devastator.Tape (frameTape, readTape)
 

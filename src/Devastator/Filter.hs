@@ -14,12 +14,12 @@ module Devastator.Filter
   )
 where
 
-import Circuit.Agent (PostId)
-import Circuit.Agent.Framing (Stamped)
+import Circuit.Post (PostId)
 import Data.Text (Text)
 import Data.Text qualified as Text
 import Devastator.Cert (Certificate, shellEnergyCert, totalEnergyCert)
 import Devastator.Fiber (FiberBody)
+import Devastator.Framing (Stamped)
 import Devastator.Ledger (VerdictEntry (..), recomputeWith)
 import Devastator.Run (Framed)
 import Devastator.Spectral (BilinearBox (..))

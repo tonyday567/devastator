@@ -19,13 +19,13 @@ module Devastator.Toy
   )
 where
 
-import Circuit.Agent (Post (..))
-import Circuit.Agent.Framing (Stamped, stamped, pattern Stamped)
+import Circuit.Post (Post (..))
 import Circuit.Parser.Json (decodeJson, encodeJson)
 import Circuit.Parser.Json.Value (Json (..))
 import Data.Scientific (fromFloatDigits, toRealFloat)
 import Data.Text (Text)
 import Data.Text.Encoding (decodeUtf8, encodeUtf8)
+import Devastator.Framing (Stamped, stamped)
 import Devastator.Run (Framed (..), Run (..), RunCfg (..), runTape, runTapeN)
 
 -- | Body carried by each toy integration post.

@@ -38,7 +38,6 @@ library
   build-depends:
     base >=4.18 && <5,
     circuits >=0.3 && <0.4,
-    circuits-agent,
     circuits-parser >=0.1 && <0.2,
     containers >=0.6 && <0.9,
     scientific >=0.3 && <0.4,
@@ -53,7 +52,7 @@ executable devastator-axioma
   main-is: toy-axioma.hs
   build-depends:
     base,
-    circuits-agent,
+    circuits,
     devastator,
     text,
 
@@ -64,7 +63,7 @@ executable devastator-replay-axioma
   main-is: replay-axioma.hs
   build-depends:
     base,
-    circuits-agent,
+    circuits,
     devastator,
     text,
 
@@ -75,7 +74,7 @@ executable devastator-ledger-axioma
   main-is: ledger-axioma.hs
   build-depends:
     base,
-    circuits-agent,
+    circuits,
     devastator,
     directory,
     filepath,
@@ -88,7 +87,7 @@ executable devastator-fiber-axioma
   main-is: fiber-axioma.hs
   build-depends:
     base,
-    circuits-agent,
+    circuits,
     containers,
     devastator,
     text,
@@ -100,7 +99,7 @@ executable devastator-filter-axioma
   main-is: filter-axioma.hs
   build-depends:
     base,
-    circuits-agent,
+    circuits,
     containers,
     devastator,
     directory,
@@ -123,6 +122,6 @@ executable devastator-null-axioma
   main-is: null-axioma.hs
   build-depends:
     base,
-    circuits-agent,
+    circuits,
     devastator,
     text,

@@ -15,12 +15,12 @@ module Devastator.Cert
   )
 where
 
-import Circuit.Agent (Post (..))
-import Circuit.Agent.Framing (Stamped, stamped)
+import Circuit.Post (Post (..))
 import Data.Complex (magnitude)
 import Data.Map.Strict qualified as Map
 import Data.Text (Text)
 import Devastator.Fiber (FiberBody (..), bodyField)
+import Devastator.Framing (Stamped, stamped)
 import Devastator.Spectral (SpectralField (..), energy, norm2)
 import Devastator.Toy (ToyBody (..))
 

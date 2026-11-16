@@ -4,9 +4,9 @@
 -- certificates, three verdicts.
 module Main (main) where
 
-import Circuit.Agent (Post (..))
-import Circuit.Agent.Framing (Stamped, stamped)
+import Circuit.Post (Post (..), PostId)
 import Devastator.Cert (maxValueCert, trivialCert)
+import Devastator.Framing (Stamped, stamp, stamped)
 import Devastator.Tape (frameTape, readTape)
 import Devastator.Toy (ToyBody (..), integrate, nullOp, trueOp)
 import Devastator.Verdict (Verdict (..), verdictAbs, verdictRel)
@@ -25,6 +25,10 @@ approx tol a b = abs (a - b) < tol * (1 + abs a + abs b)
 
 bodyValues :: [Stamped ToyBody] -> [ToyBody]
 bodyValues = map (body . stamped)
+
+-- | A tape's posts as @(id, parents)@: what ancestry is keyed on.
+idAndParents :: [Stamped ToyBody] -> [(PostId, [PostId])]
+idAndParents = map (\sp -> (snd (stamp sp), thread (stamped sp)))
 
 main :: IO ()
 main = do
@@ -48,6 +52,10 @@ main = do
       nullBack = readTape (frameTape nullLog)
   assert "true round-trip bodies match" $ bodiesMatch trueBack trueLog
   assert "null round-trip bodies match" $ bodiesMatch nullBack nullLog
+  assert "true round-trip keeps ids and thread ancestry" $
+    idAndParents trueBack == idAndParents trueLog
+  assert "null round-trip keeps ids and thread ancestry" $
+    idAndParents nullBack == idAndParents nullLog
 
   putStrLn "certificates"
   let vTrivTrue = trivialCert trueLog

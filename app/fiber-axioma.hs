@@ -19,11 +19,11 @@
 --     a regular null, not a proven blow-up. The blow-up nulls come later.)
 module Main (main) where
 
-import Circuit.Agent (Post (..))
-import Circuit.Agent.Framing (Stamped, stamped)
+import Circuit.Post (Post (..))
 import Data.Complex
 import Data.Map.Strict qualified as Data.Map.Strict
 import Devastator.Fiber (FiberBody (..), bodyField, frameFiber, integrateFiber, readFiber)
+import Devastator.Framing (Stamped, stamped)
 import Devastator.Spectral
 import Devastator.Verdict (Verdict (..), verdictRel)
 import System.Exit (exitFailure)

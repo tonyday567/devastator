@@ -16,17 +16,19 @@ module Devastator.Replay
   ( replayMeeting,
     swapBox,
     unchangedCone,
+    tapeBranches,
     separationSignificance,
     linearizationInvariant,
   )
 where
 
-import Circuit.Agent (Post (..), PostId)
-import Circuit.Agent.Framing (Stamped, stamp, stamped)
+import Circuit.Post (Post (..), branches)
 import Data.List (find)
+import Data.Map.Strict qualified as Map
 import Data.Text (Text)
 import Data.Text qualified as Text
 import Devastator.Cert (Certificate)
+import Devastator.Framing (Stamped, stamp, stamped)
 import Devastator.Toy (BilinearOp (..), ToyBody (..), multiIntegrate, seedBodies)
 
 -- | Extract the (name, operator, seed value) triples needed to replay a
@@ -66,6 +68,20 @@ unchangedCone as bs = all match as
         thread (stamped a) == thread (stamped b)
           && body (stamped a) == body (stamped b)
     postIdOf = snd . stamp
+
+-- | Branch chains of one tape post, resolved through the tape's own
+-- 'PostId's.
+--
+-- A multi-cell tape numbers its posts by the triangular recurrence in
+-- "Devastator.Run", so a parent is an id and never a list position: the prior
+-- map is keyed by 'stamp' and holds only the posts with a lower id, and
+-- 'Circuit.Post.branches' follows exactly those edges.
+tapeBranches :: [Stamped b] -> Stamped b -> [[Text]]
+tapeBranches tape sp = branches prior (stamped sp)
+  where
+    selfId = snd (stamp sp)
+    prior = Map.filterWithKey (\k _ -> k < selfId) index
+    index = Map.fromList [(snd (stamp q), stamped q) | q <- tape]
 
 -- | Calibrated noise floor for a certificate on a given log.
 --

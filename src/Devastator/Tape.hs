@@ -11,15 +11,16 @@ module Devastator.Tape
   )
 where
 
-import Circuit.Agent (Post (..))
-import Circuit.Agent.Framing (Stamped, These (..), frameStored)
+import Circuit.Parser.Framing (encodeRow)
+import Circuit.Post (Post (..))
+import Circuit.Stream (These (..))
 import Circuit.Traced (Unfold (..), (:.) (..))
-import Devastator.Framing (Jsonl (..), uncons)
+import Devastator.Framing (Jsonl (..), Stamped, uncons)
 import Devastator.Run (Framed (..))
 
 -- | Convert a stamped run into a JSONL tape.
 frameTape :: (Framed b) => [Stamped b] -> Jsonl
-frameTape = Jsonl . map (frameStored . fmap encodePostBody)
+frameTape = Jsonl . map (encodeRow . fmap encodePostBody)
   where
     encodePostBody p = p {body = frameBody (body p)}
 

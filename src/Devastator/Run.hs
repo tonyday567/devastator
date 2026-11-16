@@ -29,11 +29,10 @@ module Devastator.Run
   )
 where
 
-import Circuit.Agent (Post (..), PostId)
-import Circuit.Agent.Framing (Stamped, pattern Stamped)
+import Circuit.Post (Post (..), PostId, mkPost)
 import Circuit.Traced (Unfold (..), (:.) (..))
 import Data.Text (Text)
-import Devastator.Framing (epoch)
+import Devastator.Framing (Stamped, epoch, postAt)
 
 -- | A closed cell: one observation per state, one tick per step, no input
 -- after the seed.
@@ -62,13 +61,13 @@ runTape :: forall s b. (s -> Bool) -> RunCfg -> Run s b -> s -> [Stamped b]
 runTape stop cfg r s0 = seed : unfold gen (0, s0)
   where
     seed :: Stamped b
-    seed = Stamped (epoch, 0) (Post (seedFrom cfg) (seedTo cfg) [] (observe r s0))
+    seed = postAt (epoch, 0) (mkPost (seedFrom cfg) (seedTo cfg) (observe r s0))
     gen (n, s)
       | stop s = Nest Nothing
       | otherwise =
           let s' = tick r (n + 1) s
-              p = Post (stepFrom cfg) (stepTo cfg) [fromIntegral n] (observe r s')
-           in Nest (Just ((n + 1, s'), Stamped (epoch, fromIntegral (n + 1)) p))
+              p = (mkPost (stepFrom cfg) (stepTo cfg) (observe r s')) {thread = [fromIntegral n]}
+           in Nest (Just ((n + 1, s'), postAt (epoch, fromIntegral (n + 1)) p))
 
 -- | Run several cells in lockstep under a shared clock: all seed posts
 -- first, then per tick one post per cell in order. Cell @i@ occupies
@@ -81,7 +80,7 @@ runTapeN stop cfgs runs s0s = seeds ++ concat (unfold gen (1, s0s))
     n = length runs
     seeds :: [Stamped b]
     seeds =
-      [ Stamped (epoch, fromIntegral i) (Post (seedFrom cfg) (seedTo cfg) [] (observe r s))
+      [ postAt (epoch, fromIntegral i) (mkPost (seedFrom cfg) (seedTo cfg) (observe r s))
       | (i, cfg, r, s) <- zip4 [0 ..] cfgs runs s0s
       ]
     gen (k, ss)
@@ -89,8 +88,8 @@ runTapeN stop cfgs runs s0s = seeds ++ concat (unfold gen (1, s0s))
       | otherwise =
           let ss' = zipWith (`tick` k) runs ss
               posts =
-                [ Stamped (epoch, postId i k) $
-                    Post (stepFrom cfg) (stepTo cfg) [postId i (k - 1)] (observe r s')
+                [ postAt (epoch, postId i k) $
+                    (mkPost (stepFrom cfg) (stepTo cfg) (observe r s')) {thread = [postId i (k - 1)]}
                 | (i, cfg, r, s') <- zip4 [0 ..] cfgs runs ss'
                 ]
            in Nest (Just ((k + 1, ss'), posts))
